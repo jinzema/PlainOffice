@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlainOffice — Offline Word, Excel, PowerPoint &amp; PDF Suite</title>
+  <meta name="description" content="PlainOffice is a lightweight, 100% offline Windows office suite for Word, Excel, PowerPoint, and PDF WYSIWYG editing, templates, CLI, and MCP automation." />
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --accent: #0f766e;
+      --warn-bg: #fff7ed;
+      --warn-border: #fdba74;
+      --warn-text: #9a3412;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 36px 20px 64px; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 44px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+    }
+    .nav-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .nav-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .nav-link:hover { color: var(--primary); }
+    .lang-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 8px;
+      padding: 6px 14px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .lang-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    .hero {
+      text-align: center;
+      padding: 32px 10px 44px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(30px, 5vw, 44px);
+      line-height: 1.2;
+      margin: 0 0 16px;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: #cbd5e1; background: #f1f5f9; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    .cli-box {
+      margin-top: 32px;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 14px;
+      padding: 22px 24px;
+      overflow-x: auto;
+    }
+    .cli-box h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      color: #f8fafc;
+    }
+    .cli-box pre {
+      margin: 0;
+      font-family: Consolas, "Cascadia Mono", monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #93c5fd;
+    }
+
+    .notice-box {
+      margin-top: 28px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 14px;
+      padding: 20px 24px;
+    }
+    .notice-box h3 {
+      margin: 0 0 8px;
+      font-size: 16.5px;
+      color: var(--warn-text);
+    }
+    .notice-box p {
+      margin: 6px 0;
+      color: #7c2d12;
+      font-size: 14.5px;
+    }
+
+    .support-box {
+      margin-top: 22px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .support-box h3 { margin: 0 0 4px; font-size: 16.5px; }
+    .support-box p { margin: 0; color: var(--muted); font-size: 14px; }
+    .links { display: flex; gap: 16px; flex-wrap: wrap; }
+    .links a { color: var(--primary); font-weight: 600; text-decoration: none; font-size: 14.5px; }
+    .links a:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 52px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    footer a { color: var(--muted); text-decoration: none; margin-left: 16px; }
+    footer a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">
+        <img src="./icon.png" alt="PlainOffice Icon" />
+        <span>PlainOffice</span>
+      </a>
+      <div class="nav-actions">
+        <a class="nav-link" href="./privacy.html" data-en="Privacy Policy" data-zh="隐私政策">Privacy Policy</a>
+        <a class="nav-link" href="./terms.html" data-en="License &amp; Terms" data-zh="许可协议">License &amp; Terms</a>
+        <button class="lang-btn" id="langToggle" onclick="toggleLang()">中文</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-badge"
+           data-en="Windows 10 / 11 · 100% Offline · Personal Freeware"
+           data-zh="Windows 10 / 11 · 100% 本地离线 · 个人免费使用">
+        Windows 10 / 11 · 100% Offline · Personal Freeware
+      </div>
+      <h1 data-en="All-in-One Offline Word, Excel, PowerPoint &amp; PDF Suite"
+          data-zh="轻量、完全离线的一站式 Word · Excel · PPT · PDF 办公套件">
+        All-in-One Offline Word, Excel, PowerPoint &amp; PDF Suite
+      </h1>
+      <p data-en="Edit Word (.docx), Excel (.xlsx), and PowerPoint (.pptx) documents WYSIWYG without Microsoft Office installed, manage and annotate PDFs visually, start fast from templates, and automate workflows via a single PlainOffice.exe (GUI + CLI + MCP)."
+         data-zh="无需安装微软 Office，即可所见即所得编辑 Word (.docx)、Excel (.xlsx)、PowerPoint (.pptx) 与 PDF；内置丰富办公模板、全局文档水印与页面编排，并通过单一可执行文件 PlainOffice.exe 同时提供图形界面、CLI 命令行与 MCP 接口。">
+        Edit Word (.docx), Excel (.xlsx), and PowerPoint (.pptx) documents WYSIWYG without Microsoft Office installed, manage and annotate PDFs visually, start fast from templates, and automate workflows via a single PlainOffice.exe (GUI + CLI + MCP).
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary"
+           href="https://github.com/jinzema/PlainOffice/releases"
+           data-en="Download PlainOffice for Windows"
+           data-zh="下载 Windows 官方版本">
+          Download PlainOffice for Windows
+        </a>
+        <a class="btn btn-secondary"
+           href="./terms.html"
+           data-en="Read License &amp; Terms"
+           data-zh="查看软件许可协议">
+          Read License &amp; Terms
+        </a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3 data-en="📝 WYSIWYG Word, Excel &amp; PPT" data-zh="📝 Word · Excel · PPT 所见即所得">📝 WYSIWYG Word, Excel &amp; PPT</h3>
+        <p data-en="Native OpenXML (.docx / .xlsx / .pptx) editing with rich formatting, spreadsheet formulas (=SUM, =AVERAGE, =IF...), slide canvas &amp; fullscreen mode, and offline PDF export."
+           data-zh="原生支持 OpenXML 格式，具备富文本排版、电子表格公式计算、PPT 幻灯片画布与全屏放映，并可 100% 离线导出 PDF。">
+          Native OpenXML (.docx / .xlsx / .pptx) editing with rich formatting, spreadsheet formulas (=SUM, =AVERAGE, =IF...), slide canvas &amp; fullscreen mode, and offline PDF export.
+        </p>
+      </div>
+      <div class="card">
+        <h3 data-en="📄 Visual PDF Editor &amp; Watermarks" data-zh="📄 PDF 预览、增删改页与全局水印">📄 Visual PDF Editor &amp; Watermarks</h3>
+        <p data-en="Inspect thumbnails, insert blank/PDF/image pages, reorder, rotate, split, compress, annotate text/highlights/stamps, sync watermarks across all pages, and convert PDF to Word/Excel."
+           data-zh="支持逐页所见即所得预览、插页、拖拽排序、旋转、拆分合并、批注签章、单页调水印全篇同步生效，以及 PDF 转 Word / Excel。">
+          Inspect thumbnails, insert blank/PDF/image pages, reorder, rotate, split, compress, annotate text/highlights/stamps, sync watermarks across all pages, and convert PDF to Word/Excel.
+        </p>
+      </div>
+      <div class="card">
+        <h3 data-en="🎨 Built-in &amp; Custom Templates" data-zh="🎨 内置办公模板与自定义模板库">🎨 Built-in &amp; Custom Templates</h3>
+        <p data-en="14 ready-to-use Word, Excel, and PowerPoint templates (resumes, weekly reports, monthly budgets, sales dashboards, pitch decks) plus one-click 'Save as Template'."
+           data-zh="内置 14 款 Word / Excel / PPT 精选模板（简历、周报、预算表、销售看板、商业路演等），并支持一键「存为模板」复用。">
+          14 ready-to-use Word, Excel, and PowerPoint templates (resumes, weekly reports, monthly budgets, sales dashboards, pitch decks) plus one-click 'Save as Template'.
+        </p>
+      </div>
+      <div class="card">
+        <h3 data-en="🔒 100% Offline &amp; Zero Telemetry" data-zh="🔒 纯本地运行 · 零数据上传">🔒 100% Offline &amp; Zero Telemetry</h3>
+        <p data-en="Every document stays strictly on your PC. Zero cloud uploads, zero accounts, zero analytics tracking, and localized UI across 10 languages."
+           data-zh="所有文档均在本地内存与磁盘处理，无需登录、不上传云端、无后台遥测追踪；内置 10 种语言界面自由切换。">
+          Every document stays strictly on your PC. Zero cloud uploads, zero accounts, zero analytics tracking, and localized UI across 10 languages.
+        </p>
+      </div>
+    </section>
+
+    <section class="cli-box">
+      <h3 data-en="⚡ Single-Executable GUI + CLI + MCP Automation (PlainOffice.exe)"
+          data-zh="⚡ 单一文件同时集成图形界面、CLI 批处理与 MCP 服务 (PlainOffice.exe)">
+        ⚡ Single-Executable GUI + CLI + MCP Automation (PlainOffice.exe)
+      </h3>
+      <pre>PlainOffice.exe pdf merge a.pdf b.pdf -o merged.pdf
+PlainOffice.exe pdf watermark input.pdf --text CONFIDENTIAL -o stamped.pdf
+PlainOffice.exe pdf to-word report.pdf -o report.docx
+PlainOffice.exe word new --template word-weekly-report -o weekly.docx
+PlainOffice.exe excel export-pdf sheet.xlsx -o sheet.pdf
+PlainOffice.exe mcp</pre>
+    </section>
+
+    <section class="notice-box">
+      <h3 data-en="📜 Closed-Source Personal-Free License Notice"
+          data-zh="📜 软件授权说明（不开源 · 个人免费 · 禁止商用与二次分发）">
+        📜 Closed-Source Personal-Free License Notice
+      </h3>
+      <p data-en="PlainOffice is proprietary closed-source software. It is completely FREE for personal, private, non-commercial use."
+         data-zh="PlainOffice 为闭源免费软件，不开放源代码。个人用户可免费用于日常学习与个人非商业办公场景。">
+        PlainOffice is proprietary closed-source software. It is completely FREE for personal, private, non-commercial use.
+      </p>
+      <p data-en="Commercial use, enterprise deployment, decompilation, and any redistribution or secondary distribution (reposting/repackaging/mirroring) are strictly prohibited without written permission."
+         data-zh="未经作者书面授权，严禁将本软件用于任何商业用途或企业/机构办公，严禁任何形式的二次分发、镜像转载、重新打包或反编译破解。">
+        Commercial use, enterprise deployment, decompilation, and any redistribution or secondary distribution (reposting/repackaging/mirroring) are strictly prohibited without written permission.
+      </p>
+    </section>
+
+    <section class="support-box">
+      <div>
+        <h3 data-en="Commercial Licensing &amp; Custom Software Development"
+            data-zh="商业授权与企业软件定制">Commercial Licensing &amp; Custom Software Development</h3>
+        <p data-en="Need enterprise deployment licensing or bespoke desktop/AI automation tools? Get in touch directly."
+           data-zh="如需企业商业授权、内部专版定制或离线桌面与 AI 自动化工具开发，欢迎直接联系作者。">
+          Need enterprise deployment licensing or bespoke desktop/AI automation tools? Get in touch directly.
+        </p>
+      </div>
+      <div class="links">
+        <a href="https://www.linkedin.com/in/majinze" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/jinzema/" target="_blank" rel="noopener">GitHub Profile</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 PlainOffice. <span data-en="Closed-source personal freeware · Windows 10/11" data-zh="闭源个人免费软件 · 支持 Windows 10/11">Closed-source personal freeware · Windows 10/11</span></span>
+      <div>
+        <a href="./privacy.html" data-en="Privacy Policy" data-zh="隐私政策">Privacy Policy</a>
+        <a href="./terms.html" data-en="License &amp; Terms" data-zh="许可协议">License &amp; Terms</a>
+        <a href="https://github.com/jinzema/PlainOffice/releases" data-en="Releases" data-zh="官方下载">Releases</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    let currentLang = (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+    function applyLang() {
+      document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.textContent = el.getAttribute('data-' + currentLang);
+      });
+      document.getElementById('langToggle').textContent = currentLang === 'en' ? '中文' : 'English';
+    }
+    function toggleLang() {
+      currentLang = currentLang === 'en' ? 'zh' : 'en';
+      applyLang();
+    }
+    applyLang();
+  </script>
+</body>
+</html>
